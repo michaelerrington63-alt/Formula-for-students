@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Calculator - UEERE0087</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            padding: 12px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .unit {
+            padding: 12px 14px;
+            background: #f0f4ff;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            min-width: 70px;
+            justify-content: center;
+        }
+
+        .results {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f0f4ff 100%);
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 35px 0;
+            animation: slideUp 0.6s ease-out 0.4s backwards;
+        }
+
+        .result-item {
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-label {
+            color: #555;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+        }
+
+        .result-value {
+            text-align: right;
+        }
+
+        .result-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            display: block;
+        }
+
+        .result-unit {
+            font-size: 12px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .formula-info {
+            background: #fff8e6;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .formula-info strong {
+            color: #333;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+            background: #f0f4ff;
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .reset-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .reset-btn:active {
+            transform: scale(0.98);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #999;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .result-number {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ Energy Calculator</h1>
+            <p>UEERE0087 - Sustainable Energy Solutions</p>
+        </div>
+
+        <div class="formula-info">
+            <strong>Formula Used:</strong>
+            Energy (Wh) = Power (W) × Time (h)<br>
+            Energy (kWh) = Energy (Wh) ÷ 1000
+        </div>
+
+        <div class="form-group">
+            <label for="power">Instantaneous Power</label>
+            <div class="input-wrapper">
+                <input type="number" id="power" placeholder="Enter power value" value="100" min="0" step="10">
+                <div class="unit">W</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="time">Time Duration</label>
+            <div class="input-wrapper">
+                <input type="number" id="time" placeholder="Enter time value" value="0.5" min="0" step="0.1">
+                <div class="unit">h</div>
+            </div>
+        </div>
+
+        <div class="results">
+            <div class="result-item">
+                <span class="result-label">Energy (Watt-hours)</span>
+                <div class="result-value">
+                    <span class="result-number" id="energyWh">50.0</span>
+                    <span class="result-unit">Wh</span>
+                </div>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Energy (Kilowatt-hours)</span>
+                <div class="result-value">
+                    <span class="result-number" id="energyKwh">0.050</span>
+                    <span class="result-unit">kWh</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="reset-btn" onclick="resetCalculator()">Reset Values</button>
+
+        <div class="footer">
+            <p>Interactive calculator for electrical energy calculations</p>
+        </div>
+    </div>
+
+    <script>
+        const powerInput = document.getElementById('power');
+        const timeInput = document.getElementById('time');
+        const energyWh = document.getElementById('energyWh');
+        const energyKwh = document.getElementById('energyKwh');
+
+        // Add event listeners for real-time calculation
+        powerInput.addEventListener('input', calculateEnergy);
+        timeInput.addEventListener('input', calculateEnergy);
+
+        function calculateEnergy() {
+            const power = parseFloat(powerInput.value) || 0;
+            const time = parseFloat(timeInput.value) || 0;
+
+            // Calculate energy in Wh
+            const wh = power * time;
+
+            // Calculate energy in kWh
+            const kwh = wh / 1000;
+
+            // Display results with appropriate decimal places
+            energyWh.textContent = wh.toFixed(2);
+            energyKwh.textContent = kwh.toFixed(3);
+        }
+
+        function resetCalculator() {
+            powerInput.value = '100';
+            timeInput.value = '0.5';
+            calculateEnergy();
+        }
+
+        // Initial calculation
+        calculateEnergy();
+    </script>
+</body>
+</html>
